@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import {
   VenetianMask, MessageSquareText, BookOpen, Quote, ScrollText, Building2,
   Gem, Flame, Zap, MessagesSquare, Scale, TriangleAlert, Unlink, Brain, ArrowRight,
+  Feather, Calendar, Ban, PartyPopper, DoorOpen, Skull,
 } from "lucide-react";
 import { container, item, pop } from "./motion.js";
 
@@ -30,6 +31,7 @@ function Cover() {
       <motion.p className="cover-sub" variants={item}>
         Quando falta diálogo entre dois mundos, a violência ocupa o lugar da palavra.
       </motion.p>
+      <motion.div className="divider" variants={item}><span className="dot-d" /></motion.div>
       <motion.div className="team" variants={item}>
         <span><span className="name">Ana Carolina Zorzi Pegoraro</span> · Psicologia</span>
         <span><span className="name">Eduardo Nitz Rodrigues</span> · ADS</span>
@@ -40,7 +42,67 @@ function Cover() {
   );
 }
 
-/* 2 — Tese */
+/* 2 — Autor e contexto */
+function Context() {
+  const facts = [
+    { ic: Feather, v: "1925–2020", l: "Autor", p: "Rubem Fonseca, um dos grandes nomes do conto brasileiro moderno." },
+    { ic: Calendar, v: "1975", l: "Publicação", p: "Conto que dá título ao livro, marcado pelo realismo urbano e pela linguagem crua." },
+    { ic: Ban, v: "Censurado", l: "Repressão", p: "Apreendido em 1976 pela ditadura militar, acusado de “ofender a moral”." },
+  ];
+  return (
+    <Wrap>
+      <motion.span className="eyebrow" variants={item}>Autor e contexto</motion.span>
+      <motion.h2 className="title" variants={item}>Rubem Fonseca e o Brasil de 1975</motion.h2>
+      <motion.p className="body" variants={item} style={{ marginTop: "1.2rem", maxWidth: "60ch" }}>
+        Mestre do <span className="gold">realismo urbano</span>, Fonseca retrata a violência das grandes
+        cidades sem suavizá-la. A obra é tão direta que foi <span className="red">apreendida pela censura</span> —
+        prova de como sua linguagem incomodava o poder.
+      </motion.p>
+      <div className="facts">
+        {facts.map((f) => (
+          <motion.div className="card fact" variants={pop} key={f.l}>
+            <Badge icon={f.ic} />
+            <div className="v">{f.v}</div>
+            <div className="l">{f.l}</div>
+            <div className="p">{f.p}</div>
+          </motion.div>
+        ))}
+      </div>
+    </Wrap>
+  );
+}
+
+/* 3 — O enredo */
+function Synopsis() {
+  const beats = [
+    { ic: PartyPopper, s: "Ponto 01", t: "O réveillon", p: "De um lado, a opulência de uma mansão em festa; do outro, a fome e o tédio na periferia." },
+    { ic: DoorOpen, s: "Ponto 02", t: "O assalto", p: "Três homens armados invadem a casa e transformam a comemoração em terror.", red: true },
+    { ic: Skull, s: "Ponto 03", t: "A brutalidade", p: "A violência é fria e gratuita: o narrador relata tudo sem culpa nem remorso." },
+  ];
+  return (
+    <Wrap>
+      <motion.span className="eyebrow" variants={item}>O enredo</motion.span>
+      <motion.h2 className="title" variants={item}>O conto em poucas palavras</motion.h2>
+      <motion.p className="lede" variants={item} style={{ marginTop: "1.1rem", maxWidth: "44ch" }}>
+        Na virada do ano, homens da periferia decidem <span className="red">invadir uma festa de réveillon</span>{" "}
+        numa mansão de luxo. O encontro entre os dois mundos acontece{" "}
+        <span className="gold">pela arma, não pela palavra</span>.
+      </motion.p>
+      <div className="beats">
+        {beats.map((b) => (
+          <motion.div className={"card beat" + (b.red ? " hot" : "")} variants={pop} key={b.s}>
+            <Badge icon={b.ic} red={b.red} />
+            <div className="step">{b.s}</div>
+            <div className="bt">{b.t}</div>
+            <div className="bp">{b.p}</div>
+          </motion.div>
+        ))}
+      </div>
+    </Wrap>
+  );
+}
+
+/* 4 — Tese */
 function Thesis() {
   return (
     <Wrap>
@@ -234,7 +296,7 @@ function Thanks() {
   );
 }
 
-export const slides = [Cover, Thesis, Elements, Noise, Language, Impact, Conclusion, Thanks];
+export const slides = [Cover, Context, Synopsis, Thesis, Elements, Noise, Language, Impact, Conclusion, Thanks];
 export const slideMeta = [
-  "Capa", "Tese", "Elementos", "Ruídos", "Linguagem", "Impacto", "Conclusão", "Obrigado",
+  "Capa", "Contexto", "Enredo", "Tese", "Elementos", "Ruídos", "Linguagem", "Impacto", "Conclusão", "Obrigado",
 ];
